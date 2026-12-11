@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favela Bet — só diversão</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">FAVELA <span class="verde">BET</span></div>
+    <div class="links">
+      <button data-page="inicio" class="ativo">Início</button>
+      <button data-page="crash">Favela Crash</button>
+      <button data-page="cassino">Cassino</button>
+      <button data-page="cripto">Criptomoedas</button>
+    </div>
+    <div class="saldo-nav"><span id="saldoNav">1.000,00</span> FNK</div>
+  </nav>
+
+  <!-- INÍCIO -->
+  <section id="inicio" class="pagina ativa">
+    <div class="hero">
+      <div class="hero-sombra"></div>
+      <div class="hero-texto">
+        <p class="tag">Só diversão · dinheiro de mentira</p>
+        <h1 class="titulo-grande">FAVELA <span class="verde glow">BET</span></h1>
+        <p class="muted">Comece com 1.000 FNK grátis e use o mesmo saldo em todos os jogos.</p>
+        <button class="btn-verde" data-page="crash">JOGAR AGORA</button>
+      </div>
+    </div>
+    <div class="cards container">
+      <div class="card link-card" data-page="crash"><div class="emoji">🚀</div><h2>Favela Crash</h2><p class="muted">Saque antes do foguete explodir.</p></div>
+      <div class="card link-card" data-page="cassino"><div class="emoji">🎰</div><h2>Cassino</h2><p class="muted">Roleta europeia com 37 casas.</p></div>
+      <div class="card link-card" data-page="cripto"><div class="emoji">📈</div><h2>Criptomoedas</h2><p class="muted">Compre e venda moedas fictícias.</p></div>
+    </div>
+  </section>
+
+  <!-- FAVELA CRASH -->
+  <section id="crash" class="pagina container">
+    <h1 class="titulo">FAVELA <span class="verde glow">CRASH</span></h1>
+    <div id="crashHist" class="pilulas"></div>
+    <div class="grid-jogo">
+      <div class="card tela-crash">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="crashLinha" points="0,100" fill="none" stroke="var(--verde)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+        <div class="centro">
+          <div id="mult" class="mult verde glow">1.00x</div>
+          <p id="crashMsg" class="muted">Faça sua aposta</p>
+        </div>
+      </div>
+      <div class="card painel">
+        <div class="muted pequeno">Saldo</div>
+        <div class="valor dourado"><span class="saldo">1.000,00</span> FNK</div>
+        <label class="muted pequeno">Valor da aposta
+          <input id="aposta" type="number" min="1" value="50">
+        </label>
+        <div class="rapidos">
+          <button data-r="meio">½</button><button data-r="dobro">2x</button><button data-r="cem">100</button><button data-r="max">Máx</button>
+        </div>
+        <label class="muted pequeno">Saque automático (x) — 0 desliga
+          <input id="autoSaque" type="number" min="0" step="0.1" value="2">
+        </label>
+        <button id="btnCrash" class="btn-verde largo">APOSTAR</button>
+      </div>
+    </div>
+    <div class="card tabela-wrap">
+      <table>
+        <thead><tr><th>Multiplicador</th><th>Resultado</th><th>Valor</th></tr></thead>
+        <tbody id="crashTabela"><tr><td colspan="3" class="muted">Nenhuma rodada ainda</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CASSINO -->
+  <section id="cassino" class="pagina container">
+    <h1 class="titulo">CASSINO <span class="dourado">ROLETA</span></h1>
+    <p class="muted">Roleta europeia · número paga 35:1 · cores e par/ímpar pagam 1:1 · dúzias pagam 2:1</p>
+    <div class="grid-roleta">
+      <div class="roleta-box">
+        <div class="seta"></div>
+        <div id="roda" class="roda"><div class="miolo"></div></div>
+        <div id="numSorteado" class="num-sorteado"></div>
+      </div>
+      <div>
+        <div class="linha-entre">
+          <div><div class="muted pequeno">Saldo</div><div class="valor dourado"><span class="saldo">1.000,00</span> FNK</div></div>
+          <div class="direita"><div class="muted pequeno">Na mesa</div><div class="valor" id="naMesa">0,00</div></div>
+        </div>
+        <div id="fichas" class="fichas"></div>
+        <div id="resRoleta" class="resultado escondido"></div>
+        <div class="linha">
+          <button id="btnGirar" class="btn-verde largo" disabled>GIRAR</button>
+          <button id="btnLimpar" class="btn-cinza">Limpar</button>
+        </div>
+      </div>
+    </div>
+    <div class="mesa">
+      <div id="mesaNumeros" class="mesa-numeros"></div>
+      <div id="mesaExternas" class="mesa-externas"></div>
+    </div>
+    <div class="linha ultimos"><span class="muted pequeno">Últimos:</span><div id="roletaHist" class="linha"></div></div>
+  </section>
+
+  <!-- CRIPTO -->
+  <section id="cripto" class="pagina container">
+    <h1 class="titulo">CRIPTO<span class="verde glow">MOEDAS</span></h1>
+    <p class="muted">Simulador de investimentos · preços fictícios atualizados a cada 1,5s</p>
+    <div class="cards">
+      <div class="card"><div class="muted pequeno">Saldo disponível</div><div class="valor dourado"><span class="saldo">1.000,00</span> FNK</div></div>
+      <div class="card"><div class="muted pequeno">Carteira</div><div class="valor dourado" id="patrimonio">0,00 FNK</div></div>
+      <div class="card"><div class="muted pequeno">Lucro / prejuízo</div><div class="valor" id="lucro">0,00 FNK</div></div>
+    </div>
+    <div class="grid-jogo">
+      <div class="card tabela-wrap sem-pad">
+        <table>
+          <thead><tr><th>Moeda</th><th>Preço</th><th>Variação</th><th>Gráfico</th></tr></thead>
+          <tbody id="criptoTabela"></tbody>
+        </table>
+      </div>
+      <div class="card painel">
+        <h2 id="moedaNome">FNK</h2>
+        <div class="muted pequeno">Preço atual</div>
+        <div class="valor dourado" id="moedaPreco">0</div>
+        <div class="muted pequeno" id="posicao">Você não tem essa moeda</div>
+        <label class="muted pequeno">Valor para investir (FNK)
+          <input id="valorCripto" type="number" min="1" value="100">
+        </label>
+        <div class="linha">
+          <button id="btnComprar" class="btn-verde largo">COMPRAR</button>
+          <button id="btnVender" class="btn-vermelho largo">VENDER TUDO</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="recarga" class="recarga escondido">
+    Seu saldo acabou! <button id="btnRecarga" class="btn-dourado">Ganhar 1.000 FNK grátis</button>
+  </div>
+
+  <footer class="rodape">⚠️ Jogo apenas para diversão. Nenhum dinheiro de verdade é usado ou pode ser ganho.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
